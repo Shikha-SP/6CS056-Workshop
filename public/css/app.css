@@ -94,6 +94,7 @@ th, td {
 }
 
 .form-group input[type="text"],
+.form-group input[type="search"],
 .form-group input[type="email"],
 .form-group input[type="date"],
 .form-group input[type="number"],
@@ -102,6 +103,18 @@ th, td {
     width: 100%;
     max-width: 400px;
     padding: 6px;
+}
+
+#student-pagination {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 16px;
+}
+
+#student-pagination .btn:disabled {
+    background: #9ca3af;
+    cursor: not-allowed;
 }
 
 .form-group.checkbox label {

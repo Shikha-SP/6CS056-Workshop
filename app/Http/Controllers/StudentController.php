@@ -10,8 +10,35 @@ class StudentController extends Controller
 {
     public function index()
     {
-        return view('student.list', [
-            'students' => Student::all()
+        return view('student.list');
+    }
+
+    public function data(Request $request)
+    {
+        $search = trim((string) $request->input('search'));
+        $page = max(1, (int) $request->input('page', 1));
+        $perPage = 10;
+
+        $query = Student::query();
+
+        if ($search !== '') {
+            $query->where('name', 'like', "%{$search}%");
+        }
+
+        $total = (clone $query)->count();
+        $lastPage = max(1, (int) ceil($total / $perPage));
+        $page = min($page, $lastPage);
+
+        $students = $query
+            ->orderBy('id')
+            ->skip(($page - 1) * $perPage)
+            ->take($perPage)
+            ->get();
+
+        return response()->json([
+            'students' => $students,
+            'current_page' => $page,
+            'last_page' => $lastPage,
         ]);
     }
 
@@ -34,14 +61,14 @@ class StudentController extends Controller
     public function show(Student $student)
     {
         return view('student.detail', [
-            'student' => $student
+            'student' => $student,
         ]);
     }
 
     public function edit(Student $student)
     {
         return view('student.edit', [
-            'student' => $student
+            'student' => $student,
         ]);
     }
 
