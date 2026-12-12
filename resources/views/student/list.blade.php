@@ -1,7 +1,7 @@
 <x-layouts.app title="Students">
     <h1>Students</h1>
 
-    <a href="{{ route('students.create') }}" class="btn">
+    <a href="{{ route('students.create') }}" class="btn page-action">
         Create Student
     </a>
 

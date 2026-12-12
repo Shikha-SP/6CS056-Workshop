@@ -61,6 +61,11 @@ body {
     font-size: 14px;
 }
 
+.page-action {
+    display: inline-block;
+    margin-bottom: 16px;
+}
+
 .alert {
     padding: 10px 14px;
     margin-bottom: 16px;
